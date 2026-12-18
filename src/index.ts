@@ -8,6 +8,10 @@ const app = new App({
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
 });
 
+app.command('/meow', async ({ command, ack, say }) => {
+    await ack();
+    await say(`Meow! :yay-gay:`);
+});
 
 (async () => {
     app.event('member_joined_channel', async ({ event, say }) => {
