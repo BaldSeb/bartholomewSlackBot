@@ -8,19 +8,18 @@ const app = new App({
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
 });
 
-app.command('/meow', async ({ command, ack, say }) => {
+app.command("/meow-me", async ({ ack, respond }) => {
     await ack();
-    await say(`Meow! :yay-gay:`);
+    await respond("Meow! :yay2:");
+});
+
+app.event("member_joined_channel", async ({ event, say }) => {
+    if (event.channel === process.env.CHANNEL_ID) {
+        await say(`Hey :3, <@${event.user}>! :yay:`);
+    }
 });
 
 (async () => {
-    app.event('member_joined_channel', async ({ event, say }) => {
-        if (event.channel === process.env.CHANNEL_ID) {
-            await say(`Hey :3, <@${event.user}>! :yay:`)
-        }
-    });
-
     await app.start(process.env.PORT || 3000);
-
-    app.logger.info('Slack bot running!');
+    app.logger.info("Slack bot running!");
 })();
