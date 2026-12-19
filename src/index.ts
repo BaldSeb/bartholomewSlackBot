@@ -19,6 +19,14 @@ app.event("member_joined_channel", async ({ event, say }) => {
     }
 });
 
+app.message(/:3/, async ({ message, client }) => {
+    await client.reactions.add({
+    channel: message.channel,
+    timestamp: message.ts,
+    name: "yay2"
+    })
+});
+
 (async () => {
     await app.start(process.env.PORT || 3000);
     app.logger.info("Slack bot running!");
